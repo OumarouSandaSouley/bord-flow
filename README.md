@@ -1,37 +1,35 @@
 # Boardflow
 
-Clone inspiré d’[Erasor.io](https://erasor.io) : **document** (Editor.js) + **whiteboard** (Excalidraw), équipes, partage public en lecture seule et **assistant IA** sur le canvas (Groq).
+An [Erasor.io](https://erasor.io)-style clone: **document** (Editor.js) + **whiteboard** (Excalidraw), teams, public read-only sharing, and a **Groq-powered AI assistant** on the canvas.
 
-![Build Deploy Erasor io Clone Using Next Js React with Typescript](https://github.com/rrs301/erasor_clone/assets/20216436/4dfdc7cf-3b26-43ca-bcb0-7afcb19c190a)
+## Features
 
-## Fonctionnalités
-
-- Authentification (Kinde) et dashboard par équipe
-- Fichiers avec éditeur de blocs et canvas Excalidraw (vue document **ou** canvas)
-- Sauvegarde document + scène (images incluses dans `files`)
-- Partage public : `/share/[fileId]` en lecture seule
-- IA canvas : génération / édition / analyse / doc → schéma (API Groq)
+- Authentication (Kinde) and team-based dashboard
+- Files with block editor and Excalidraw canvas (document **or** canvas view)
+- Save document + scene (images stored in Excalidraw `files`)
+- Public share: `/share/[fileId]` in read-only mode
+- Canvas AI: generate / edit / analyze / document → diagram (Groq API)
 
 ## Stack
 
-| Couche | Technologie |
-|--------|-------------|
+| Layer    | Technology                                         |
+| -------- | -------------------------------------------------- |
 | Frontend | Next.js 14 (App Router), React, Tailwind, Radix UI |
-| Auth | [Kinde](https://kinde.com) |
-| Backend | [Convex](https://convex.dev) |
-| Canvas | [Excalidraw](https://excalidraw.com) |
-| Document | Editor.js |
-| IA | [Groq](https://groq.com) |
+| Auth     | [Kinde](https://kinde.com)                         |
+| Backend  | [Convex](https://convex.dev)                       |
+| Canvas   | [Excalidraw](https://excalidraw.com)               |
+| Document | Editor.js                                          |
+| AI       | [Groq](https://groq.com)                           |
 
-## Prérequis
+## Prerequisites
 
 - Node.js **18+**
-- Comptes : Convex, Kinde, Groq (pour l’IA)
+- Accounts: Convex, Kinde, Groq (for AI features)
 
-## Installation locale
+## Local setup
 
 ```bash
-git clone <votre-repo>
+git clone <your-repo>
 cd erasor_clone
 npm install
 ```
@@ -42,29 +40,29 @@ npm install
 npx convex dev
 ```
 
-Au premier lancement : connexion + création du projet. La CLI écrit dans **`.env.local`** au minimum :
+On first run: sign in and create/link a project. The CLI writes to **`.env.local`** at least:
 
 - `NEXT_PUBLIC_CONVEX_URL`
 - `CONVEX_DEPLOYMENT`
 
-Laissez cette commande tourner pendant le développement.
+Keep this command running while developing.
 
 ### 2. Kinde
 
-Créez une application Next.js sur [Kinde](https://kinde.com) et configurez les URLs locales :
+Create a Next.js application on [Kinde](https://kinde.com) and set local URLs:
 
-| Type | URL |
-|------|-----|
-| Callback | `http://localhost:3000/api/auth/kinde_callback` |
-| Logout | `http://localhost:3000` |
-| Login redirect | `http://localhost:3000/dashboard` |
+| Type           | URL                                             |
+| -------------- | ----------------------------------------------- |
+| Callback       | `http://localhost:3000/api/auth/kinde_callback` |
+| Logout         | `http://localhost:3000`                         |
+| Login redirect | `http://localhost:3000/dashboard`               |
 
-### 3. Fichier `.env.local`
+### 3. `.env.local`
 
-Créez `.env.local` à la racine (non versionné) :
+Create `.env.local` at the repo root (not committed):
 
 ```env
-# Convex (souvent généré par `npx convex dev`)
+# Convex (often filled by `npx convex dev`)
 NEXT_PUBLIC_CONVEX_URL=https://xxxx.convex.cloud
 CONVEX_DEPLOYMENT=dev:xxxx
 
@@ -76,66 +74,66 @@ KINDE_SITE_URL=http://localhost:3000
 KINDE_POST_LOGOUT_REDIRECT_URL=http://localhost:3000
 KINDE_POST_LOGIN_REDIRECT_URL=http://localhost:3000/dashboard
 
-# Groq (IA canvas — serveur uniquement)
+# Groq (canvas AI — server only)
 GROQ_API_KEY=
-# Optionnel
+# Optional
 GROQ_MODEL_TEXT=llama-3.3-70b-versatile
 GROQ_MODEL_VISION=qwen/qwen3.8-27b
 
-# SEO (prod : votre domaine)
+# SEO (production: your public URL)
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
-# Optionnel — AdSense
+# Optional — AdSense
 # NEXT_PUBLIC_GOOGLE_ADS_CLIENT_ID=
 ```
 
-### 4. Lancer l’app
+### 4. Run the app
 
-**Terminal 1** — Convex :
+**Terminal 1** — Convex:
 
 ```bash
 npx convex dev
 ```
 
-**Terminal 2** — Next.js :
+**Terminal 2** — Next.js:
 
 ```bash
 npm run dev
 ```
 
-Ouvrir [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000).
 
 ## Scripts
 
-| Commande | Description |
-|----------|-------------|
-| `npm run dev` | Serveur de développement Next.js |
-| `npm run build` | Build production |
-| `npm run start` | Serveur production (après build) |
-| `npm run lint` | ESLint |
-| `npx convex deploy` | Déployer les fonctions Convex en prod |
-| `npx convex dev` | Dev Convex + sync schéma |
+| Command             | Description                           |
+| ------------------- | ------------------------------------- |
+| `npm run dev`       | Next.js dev server                    |
+| `npm run build`     | Production build                      |
+| `npm run start`     | Production server (after build)       |
+| `npm run lint`      | ESLint                                |
+| `npx convex deploy` | Deploy Convex functions to production |
+| `npx convex dev`    | Convex dev + schema sync              |
 
-## Structure (aperçu)
+## Project structure (overview)
 
 ```
 app/
-  page.tsx                 # Landing + metadata SEO
-  layout.tsx               # Layout racine
+  page.tsx                 # Landing + SEO metadata
+  layout.tsx               # Root layout
   sitemap.ts / robots.ts   # SEO
-  api/auth/[kindeAuth]/    # Auth Kinde
-  api/ai/canvas/           # IA Groq (canvas)
+  api/auth/[kindeAuth]/    # Kinde auth
+  api/ai/canvas/           # Groq canvas API
   (routes)/dashboard/      # Dashboard
-  (routes)/workspace/      # Document + canvas + IA
-  (routes)/share/          # Partage public
+  (routes)/workspace/      # Document + canvas + AI
+  (routes)/share/          # Public share
 convex/                    # Mutations / queries
-lib/ai/                    # Prompts, parsing IA, Excalidraw
-lib/site.ts                # Nom & SEO (Boardflow)
+lib/ai/                    # AI prompts, parsing, Excalidraw helpers
+lib/site.ts                # App name & SEO (Boardflow)
 ```
 
-Le branding (nom, description) se centralise dans [`lib/site.ts`](lib/site.ts).
+Branding (name, description) lives in [`lib/site.ts`](lib/site.ts).
 
-## Déploiement sur Vercel
+## Deploy on Vercel
 
 ### 1. Convex production
 
@@ -143,41 +141,40 @@ Le branding (nom, description) se centralise dans [`lib/site.ts`](lib/site.ts).
 npx convex deploy
 ```
 
-Copiez l’URL **`NEXT_PUBLIC_CONVEX_URL`** de production.
+Copy the production **`NEXT_PUBLIC_CONVEX_URL`**.
 
-### 2. Projet Vercel
+### 2. Vercel project
 
-1. Importez le dépôt sur [Vercel](https://vercel.com).
-2. Framework : **Next.js** (défaut).
-3. Ajoutez les **variables d’environnement** (section ci-dessus), en remplaçant :
-
-   - `KINDE_SITE_URL` → `https://votre-domaine.vercel.app` (ou domaine custom)
-   - `KINDE_POST_*` et callbacks Kinde en conséquence
-   - `NEXT_PUBLIC_SITE_URL` → URL publique canonique
+1. Import the repo on [Vercel](https://vercel.com).
+2. Framework: **Next.js** (default).
+3. Add **environment variables** (see above), with:
+   - `KINDE_SITE_URL` → `https://your-app.vercel.app` (or custom domain)
+   - Matching `KINDE_POST_*` and Kinde callback URLs
+   - `NEXT_PUBLIC_SITE_URL` → your canonical public URL
 
 ### 3. Kinde (production)
 
-Mêmes URLs que en local, avec votre domaine Vercel :
+Same pattern as local, using your Vercel domain:
 
-- `https://<domaine>/api/auth/kinde_callback`
-- `https://<domaine>` (logout)
-- `https://<domaine>/dashboard` (login redirect)
+- `https://<domain>/api/auth/kinde_callback`
+- `https://<domain>` (logout)
+- `https://<domain>/dashboard` (login redirect)
 
-### 4. Vérifications post-déploiement
+### 4. Post-deploy checks
 
-- Login → création d’équipe → fichier → workspace
-- Save document + canvas (dont images)
-- Share (lien `/share/...` en navigation privée)
-- Bouton flottant IA sur le canvas (nécessite `GROQ_API_KEY` sur Vercel)
+- Login → create team → file → workspace
+- Save document + canvas (including images)
+- Share (open `/share/...` in a private window)
+- Floating AI button on canvas (requires `GROQ_API_KEY` on Vercel)
 
-> **Note :** Ne commitez jamais `.env.local` ni les secrets. Sur Vercel, `GROQ_API_KEY` et `KINDE_CLIENT_SECRET` restent **sans** le préfixe `NEXT_PUBLIC_`.
+> **Note:** Never commit `.env.local` or secrets. On Vercel, `GROQ_API_KEY` and `KINDE_CLIENT_SECRET` must **not** use the `NEXT_PUBLIC_` prefix.
 
 ## SEO
 
-- Métadonnées : `app/layout.tsx`, `app/page.tsx`
-- `NEXT_PUBLIC_SITE_URL` requis en production pour sitemap, Open Graph et `canonical`
-- Fichiers : `app/sitemap.ts`, `app/robots.ts`
+- Metadata: `app/layout.tsx`, `app/page.tsx`
+- `NEXT_PUBLIC_SITE_URL` is required in production for sitemap, Open Graph, and canonical URLs
+- Files: `app/sitemap.ts`, `app/robots.ts`
 
-## Licence & crédits
+## License & credits
 
-Projet éducatif / clone basé sur le tutoriel Erasor.io (voir bannière). Stack et évolutions (IA, partage, SEO) documentées dans ce dépôt.
+Educational / clone project based on the Erasor.io tutorial (see banner image). Stack and additions (AI, sharing, SEO) are documented in this repository.
