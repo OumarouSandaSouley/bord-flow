@@ -80,8 +80,12 @@ GROQ_API_KEY=
 GROQ_MODEL_TEXT=llama-3.3-70b-versatile
 GROQ_MODEL_VISION=qwen/qwen3.8-27b
 
-# SEO (production: your public URL)
+# SEO (production: your public URL). Also the public origin of the MCP server.
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
+
+# MCP (ChatGPT, Claude, Cursor) — server only, same value on Next and Convex
+MCP_TOKEN_SECRET=
+MCP_INTERNAL_SECRET=
 
 # Optional — AdSense
 # NEXT_PUBLIC_GOOGLE_ADS_CLIENT_ID=
@@ -168,6 +172,56 @@ Same pattern as local, using your Vercel domain:
 - Floating AI button on canvas (requires `GROQ_API_KEY` on Vercel)
 
 > **Note:** Never commit `.env.local` or secrets. On Vercel, `GROQ_API_KEY` and `KINDE_CLIENT_SECRET` must **not** use the `NEXT_PUBLIC_` prefix.
+
+## MCP (ChatGPT, Claude, Cursor)
+
+Remote MCP server at `https://<domaine>/api/mcp` (Streamable HTTP, stateless). The user signs in with the same Kinde account as the dashboard. Tools only touch teams whose `createdBy` email matches that account.
+
+Tools: `list_teams`, `list_files`, `get_file`, `create_team`, `create_file`, `update_file`, `write_document`, `edit_canvas`.
+
+### Convex secret
+
+`MCP_INTERNAL_SECRET` must be set in **both** places, with the same value:
+
+```bash
+npx convex env set MCP_INTERNAL_SECRET <same value as .env.local>
+```
+
+`MCP_TOKEN_SECRET` stays on Next.js only (it signs the access tokens). Then run `npx convex dev` so the schema and `convex/mcp.ts` are pushed. The first push checks existing `files`, `teams`, and `user` documents. If it fails because a document has an extra field, set `schemaValidation: false` in [`convex/schema.ts`](convex/schema.ts).
+
+### Kinde
+
+Add this callback on the existing Kinde application (do not replace the Next.js callback):
+
+`https://<domaine>/api/mcp/oauth/callback`
+
+Locally that is `http://localhost:3000/api/mcp/oauth/callback`. `NEXT_PUBLIC_SITE_URL` must be the exact origin Kinde and the MCP client use.
+
+### Connect a client
+
+Connector URL: `https://<domaine>/api/mcp`
+
+ChatGPT and Claude need a public HTTPS URL (Vercel preview or a tunnel). They register themselves (OAuth + PKCE) and send the user to Kinde.
+
+- ChatGPT: Settings → Connectors (developer mode), add the URL
+- Claude: Settings → Connectors, same URL
+- Inspector, against a running app:
+
+```bash
+npx @modelcontextprotocol/inspector
+```
+
+Redirect hosts accepted at registration: `chatgpt.com`, `claude.ai`, `claude.com`, and `localhost` / `127.0.0.1`.
+
+### Check the flow
+
+1. Sign in with Kinde from the connector.
+2. `list_teams`, then `create_file`.
+3. `write_document` and `edit_canvas` (a small flowchart).
+4. Open `/workspace/<fileId>` and confirm Editor.js and Excalidraw show the result.
+5. A Kinde user who does not own the team gets an error, not the file.
+
+The canvas AI (Groq) is unchanged and is not exposed as an MCP tool. Writes are last-write-wins, same as the editor.
 
 ## SEO
 

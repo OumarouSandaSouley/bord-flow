@@ -16,7 +16,7 @@ import { useRouter } from 'next/navigation';
 
 export interface FILE{
   archive:boolean,
-  createdBt:string,
+  createdBt?:string,
   document:string,
   fileName:string,
   teamId:string,
