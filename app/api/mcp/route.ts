@@ -8,24 +8,27 @@ import { registerBoardflowTools } from "@/lib/mcp/tools";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function emailFrom(req: Request): string | null {
+function emailFrom(req: Request): { email: string | null; presented: boolean } {
   const header = req.headers.get("authorization") ?? "";
   const match = /^Bearer\s+(\S+)$/i.exec(header);
-  if (!match?.[1]) return null;
-  return readAccessToken(match[1])?.email ?? null;
+  if (!match?.[1]) return { email: null, presented: header.trim().length > 0 };
+  return { email: readAccessToken(match[1])?.email ?? null, presented: true };
 }
 
 async function handle(req: Request) {
   let email: string | null;
+  let presented = false;
   try {
-    email = emailFrom(req);
+    const auth = emailFrom(req);
+    email = auth.email;
+    presented = auth.presented;
   } catch (error) {
     return json(
       { error: "server_error", error_description: mcpErrorMessage(error) },
       500
     );
   }
-  if (!email) return unauthorized();
+  if (!email) return unauthorized(presented);
 
   const server = new McpServer(
     { name: "boardflow", version: "1.0.0" },

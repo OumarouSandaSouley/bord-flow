@@ -39,14 +39,20 @@ export function json(
   return new Response(JSON.stringify(body), { status, headers });
 }
 
-export function unauthorized(): Response {
+export function unauthorized(presentedToken = false): Response {
   return json(
     {
       error: "invalid_token",
-      error_description: "Jeton manquant ou invalide",
+      error_description: presentedToken
+        ? "Jeton invalide"
+        : "Authentification requise",
     },
     401,
-    { "WWW-Authenticate": wwwAuthenticate("invalid_token") }
+    {
+      "WWW-Authenticate": wwwAuthenticate(
+        presentedToken ? "invalid_token" : undefined
+      ),
+    }
   );
 }
 

@@ -61,6 +61,7 @@ export async function POST(req: Request) {
       token_endpoint_auth_method: "none",
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
+      client_secret_expires_at: 0,
     },
     201
   );

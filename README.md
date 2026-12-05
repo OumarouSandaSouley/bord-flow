@@ -204,7 +204,7 @@ Connector URL: `https://<domaine>/api/mcp`
 ChatGPT and Claude need a public HTTPS URL (Vercel preview or a tunnel). They register themselves (OAuth + PKCE) and send the user to Kinde.
 
 - ChatGPT: Settings → Connectors (developer mode), add the URL
-- Claude: Settings → Connectors, same URL
+- Claude: Settings → Connectors, same URL. Leave the OAuth client id empty: Claude uses its public identity (`https://claude.ai/oauth/mcp-oauth-client-metadata`).
 - Inspector, against a running app:
 
 ```bash

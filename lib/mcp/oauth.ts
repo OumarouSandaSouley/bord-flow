@@ -64,6 +64,72 @@ function signaturesMatch(a: string, b: string): boolean {
   return timingSafeEqual(ab, bb);
 }
 
+export function redirectsMatch(registered: string, requested: string): boolean {
+  if (registered === requested) return true;
+  let left: URL;
+  let right: URL;
+  try {
+    left = new URL(registered);
+    right = new URL(requested);
+  } catch {
+    return false;
+  }
+  const loopback = right.hostname === "localhost" || right.hostname === "127.0.0.1";
+  if (!loopback || left.hostname !== right.hostname || left.protocol !== right.protocol) {
+    return false;
+  }
+  return left.pathname === right.pathname && left.search === right.search;
+}
+
+export async function readClientMetadata(
+  clientId: string
+): Promise<{ redirectUris: string[] } | null> {
+  let url: URL;
+  try {
+    url = new URL(clientId);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+  const host = url.hostname.toLowerCase();
+  const hostAllowed = ALLOWED_HOSTS.some(
+    (suffix) => host === suffix || host.endsWith(`.${suffix}`)
+  );
+  if (!hostAllowed) return null;
+
+  let response: Response;
+  try {
+    response = await fetch(url, {
+      redirect: "error",
+      signal: AbortSignal.timeout(5000),
+      headers: { Accept: "application/json" },
+    });
+  } catch {
+    return null;
+  }
+  if (!response.ok) return null;
+
+  let doc: {
+    client_id?: string;
+    redirect_uris?: unknown;
+    token_endpoint_auth_method?: string;
+  };
+  try {
+    doc = (await response.json()) as typeof doc;
+  } catch {
+    return null;
+  }
+  if (doc.client_id !== clientId) return null;
+  if (doc.token_endpoint_auth_method && doc.token_endpoint_auth_method !== "none") {
+    return null;
+  }
+  if (!Array.isArray(doc.redirect_uris)) return null;
+  const redirectUris = doc.redirect_uris.filter(
+    (uri): uri is string => typeof uri === "string" && isRedirectAllowed(uri)
+  );
+  return redirectUris.length ? { redirectUris } : null;
+}
+
 export function isRedirectAllowed(uri: string): boolean {
   let url: URL;
   try {
@@ -264,6 +330,7 @@ export function authorizationServerMetadata() {
     grant_types_supported: ["authorization_code", "refresh_token"],
     code_challenge_methods_supported: ["S256"],
     token_endpoint_auth_methods_supported: ["none"],
+    client_id_metadata_document_supported: true,
     scopes_supported: [MCP_SCOPE],
   };
 }

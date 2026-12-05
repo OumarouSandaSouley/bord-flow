@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import {
   isRedirectAllowed,
   kindeAuthorizeUrl,
+  readClientMetadata,
+  redirectsMatch,
   signPendingAuth,
 } from "@/lib/mcp/oauth";
 import { corsOptions, oauthError } from "@/lib/mcp/http";
@@ -31,15 +33,21 @@ export async function GET(req: Request) {
     return oauthError("invalid_request", "client_id et redirect_uri sont requis");
   }
 
-  let client: Awaited<ReturnType<typeof getMcpClient>>;
+  let redirectUris: string[] = [];
   try {
-    client = await getMcpClient(clientId);
+    const client = await getMcpClient(clientId);
+    if (client) redirectUris = client.redirectUris;
+    if (!redirectUris.length) {
+      const metadata = await readClientMetadata(clientId);
+      redirectUris = metadata?.redirectUris ?? [];
+    }
   } catch (error) {
     return oauthError("server_error", mcpErrorMessage(error), 500);
   }
 
   const registered =
-    !!client && client.redirectUris.includes(redirectUri) && isRedirectAllowed(redirectUri);
+    isRedirectAllowed(redirectUri) &&
+    redirectUris.some((uri) => redirectsMatch(uri, redirectUri));
   if (!registered) {
     return oauthError("invalid_request", "Client ou redirect_uri inconnu");
   }
