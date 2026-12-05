@@ -1,5 +1,5 @@
 import { randomUUID } from "crypto";
-import { isRedirectAllowed } from "@/lib/mcp/oauth";
+import { confidentialClientSecret, isRedirectAllowed } from "@/lib/mcp/oauth";
 import { corsOptions, oauthError, json } from "@/lib/mcp/http";
 import { mcpErrorMessage, registerMcpClient } from "@/lib/mcp/store";
 
@@ -37,14 +37,16 @@ export async function POST(req: Request) {
   }
 
   const method = body.token_endpoint_auth_method ?? "none";
-  if (method !== "none") {
+  const confidential =
+    method === "client_secret_post" || method === "client_secret_basic";
+  if (method !== "none" && !confidential) {
     return oauthError(
       "invalid_client_metadata",
-      "Seul un client public (token_endpoint_auth_method=none) avec PKCE est accepté"
+      "Méthodes acceptées : none, client_secret_post, client_secret_basic"
     );
   }
 
-  const clientId = randomUUID();
+  const clientId = confidential ? `sec_${randomUUID()}` : randomUUID();
   const clientName = body.client_name?.slice(0, 200);
   try {
     await registerMcpClient({ clientId, clientName, redirectUris });
@@ -58,10 +60,11 @@ export async function POST(req: Request) {
       client_id_issued_at: Math.floor(Date.now() / 1000),
       client_name: clientName,
       redirect_uris: redirectUris,
-      token_endpoint_auth_method: "none",
+      token_endpoint_auth_method: confidential ? method : "none",
       grant_types: ["authorization_code", "refresh_token"],
       response_types: ["code"],
       client_secret_expires_at: 0,
+      ...(confidential ? { client_secret: confidentialClientSecret(clientId) } : {}),
     },
     201
   );

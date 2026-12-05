@@ -1,6 +1,9 @@
 import {
   accessTtlSeconds,
+  clientSecretMatches,
+  isConfidentialClient,
   MCP_SCOPE,
+  presentedClientSecret,
   randomToken,
   refreshExpiresAt,
   sha256,
@@ -57,6 +60,12 @@ export async function POST(req: Request) {
   const grant = form.grant_type;
   const clientId = form.client_id ?? "";
   if (!clientId) return oauthError("invalid_request", "client_id requis");
+  if (
+    isConfidentialClient(clientId) &&
+    !clientSecretMatches(clientId, presentedClientSecret(req, form))
+  ) {
+    return oauthError("invalid_client", "client_secret invalide", 401);
+  }
 
   try {
     if (grant === "authorization_code") {

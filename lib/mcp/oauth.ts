@@ -130,6 +130,38 @@ export async function readClientMetadata(
   return redirectUris.length ? { redirectUris } : null;
 }
 
+const CONFIDENTIAL_PREFIX = "sec_";
+
+export function isConfidentialClient(clientId: string): boolean {
+  return clientId.startsWith(CONFIDENTIAL_PREFIX);
+}
+
+export function confidentialClientSecret(clientId: string): string {
+  return base64url(
+    createHmac("sha256", tokenSecret())
+      .update(`boardflow-mcp-client:${clientId}`)
+      .digest()
+  );
+}
+
+export function clientSecretMatches(clientId: string, presented: string): boolean {
+  if (!presented) return false;
+  return signaturesMatch(presented, confidentialClientSecret(clientId));
+}
+
+export function presentedClientSecret(
+  req: Request,
+  form: Record<string, string>
+): string {
+  if (form.client_secret) return form.client_secret;
+  const header = req.headers.get("authorization") ?? "";
+  const match = /^Basic\s+(\S+)$/i.exec(header);
+  if (!match?.[1]) return "";
+  const decoded = Buffer.from(match[1], "base64").toString("utf8");
+  const sep = decoded.indexOf(":");
+  return sep >= 0 ? decoded.slice(sep + 1) : "";
+}
+
 export function isRedirectAllowed(uri: string): boolean {
   let url: URL;
   try {
@@ -329,7 +361,11 @@ export function authorizationServerMetadata() {
     response_types_supported: ["code"],
     grant_types_supported: ["authorization_code", "refresh_token"],
     code_challenge_methods_supported: ["S256"],
-    token_endpoint_auth_methods_supported: ["none"],
+    token_endpoint_auth_methods_supported: [
+      "none",
+      "client_secret_post",
+      "client_secret_basic",
+    ],
     client_id_metadata_document_supported: true,
     scopes_supported: [MCP_SCOPE],
   };
