@@ -108,6 +108,48 @@ h6.ce-header{
   color: hsl(var(--foreground));
 }
 
+.excalidraw:not(.excalidraw--mobile) .App-menu_top {
+  position: relative;
+  height: 100%;
+}
+
+.excalidraw:not(.excalidraw--mobile) .shapes-section {
+  position: absolute;
+  left: 0;
+  top: 3.25rem;
+  z-index: 4;
+  justify-content: flex-start !important;
+  align-items: flex-start;
+}
+
+.excalidraw:not(.excalidraw--mobile) .shapes-section .App-toolbar,
+.excalidraw:not(.excalidraw--mobile) .shapes-section .App-toolbar-container,
+.excalidraw:not(.excalidraw--mobile) .shapes-section .Stack_horizontal {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center;
+  width: auto !important;
+  grid-auto-flow: row !important;
+}
+
+.excalidraw:not(.excalidraw--mobile) .shapes-section .App-toolbar__divider {
+  width: 1.5rem !important;
+  height: 1px !important;
+  margin: 0.25rem 0 !important;
+}
+
+.excalidraw:not(.excalidraw--mobile) .shapes-section .dropdown-menu {
+  top: 0 !important;
+  bottom: auto !important;
+  left: 100% !important;
+  right: auto !important;
+  margin: 0 0 0 0.5rem !important;
+}
+
+.excalidraw:not(.excalidraw--mobile) .selected-shape-actions {
+  margin-left: 4.5rem;
+}
+
 .dark .ce-popover,
 .dark .ce-inline-toolbar,
 .dark .ce-conversion-toolbar,
