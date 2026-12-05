@@ -22,7 +22,7 @@ function Workspace({params}:any) {
     setFileData(result);
   }
   return (
-    <div>
+    <div className='min-h-screen bg-background'>
       <WorkspaceHeader
         fileName={fileData?.fileName}
         fileId={params.fileId}

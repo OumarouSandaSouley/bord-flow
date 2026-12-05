@@ -98,12 +98,12 @@ export function AiMessageContent({
   const blocks = parseSimpleMarkdown(content);
   if (!blocks.length) {
     return (
-      <p className="text-xs leading-relaxed text-gray-800">{content}</p>
+      <p className="text-xs leading-relaxed text-foreground">{content}</p>
     );
   }
 
   return (
-    <div className="text-xs leading-relaxed text-gray-800 space-y-2">
+    <div className="text-xs leading-relaxed text-foreground space-y-2">
       {blocks.map((block, i) => {
         if (block.type === "h") {
           const Tag =
@@ -113,7 +113,7 @@ export function AiMessageContent({
               ? "text-sm font-semibold"
               : block.level === 2
                 ? "text-xs font-semibold"
-                : "text-xs font-medium text-gray-900";
+                : "text-xs font-medium text-foreground";
           return (
             <Tag key={i} className={`${size} mt-1 first:mt-0`}>
               {renderInline(block.text)}
@@ -133,7 +133,7 @@ export function AiMessageContent({
           );
         }
         return (
-          <p key={i} className="text-gray-700">
+          <p key={i} className="text-muted-foreground">
             {renderInline(block.text)}
           </p>
         );

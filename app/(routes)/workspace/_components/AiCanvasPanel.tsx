@@ -162,7 +162,7 @@ function AiCanvasPanel({
 
   return (
     <div
-      className="absolute top-0 right-0 bottom-0 z-[60] w-[min(400px,calc(100vw-1.5rem))] flex flex-col border-l bg-white/98 backdrop-blur-sm shadow-2xl pointer-events-auto"
+      className="absolute top-0 right-0 bottom-0 z-[60] w-[min(400px,calc(100vw-1.5rem))] flex flex-col border-l bg-background/95 backdrop-blur-sm shadow-2xl pointer-events-auto"
       role="dialog"
       aria-label="Assistant IA canvas"
     >
@@ -191,7 +191,7 @@ function AiCanvasPanel({
             className={`text-[11px] px-2 py-1 rounded-md border transition-colors ${
               actionMode === m
                 ? "bg-violet-600 text-white border-violet-600"
-                : "bg-gray-50 text-gray-700 hover:bg-gray-100"
+                : "bg-muted text-foreground hover:bg-accent"
             }`}
           >
             {MODE_LABELS[m]}
@@ -204,7 +204,7 @@ function AiCanvasPanel({
         className="flex-1 min-h-0 overflow-y-auto p-3 space-y-2 text-sm"
       >
         {messages.length === 0 && (
-          <p className="text-gray-500 text-xs leading-relaxed">
+          <p className="text-muted-foreground text-xs leading-relaxed">
             Décrivez un diagramme, modifiez le canvas existant, analysez-le ou
             générez depuis le document.
           </p>
@@ -214,15 +214,15 @@ function AiCanvasPanel({
             key={i}
             className={`rounded-lg px-2 py-1.5 text-xs whitespace-pre-wrap ${
               m.role === "user"
-                ? "bg-violet-50 text-violet-950 ml-4"
-                : "bg-gray-100 text-gray-800 mr-2"
+                ? "bg-violet-100 text-violet-950 dark:bg-violet-950 dark:text-violet-100 ml-4"
+                : "bg-muted text-foreground mr-2"
             }`}
           >
             <AiMessageContent content={m.content} variant={m.role} />
           </div>
         ))}
         {loading && (
-          <div className="flex items-center gap-2 text-xs text-gray-500">
+          <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <Loader2 className="h-3 w-3 animate-spin" />
             Réflexion…
           </div>
@@ -237,7 +237,7 @@ function AiCanvasPanel({
               type="button"
               disabled={loading}
               onClick={() => onSuggestion(s)}
-              className="text-[10px] px-2 py-0.5 rounded-full bg-gray-100 hover:bg-gray-200 disabled:opacity-50"
+              className="text-[10px] px-2 py-0.5 rounded-full bg-muted hover:bg-accent disabled:opacity-50"
             >
               {s.label}
             </button>

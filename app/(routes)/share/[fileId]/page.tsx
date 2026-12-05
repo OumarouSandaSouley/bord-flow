@@ -28,7 +28,7 @@ function SharePage({ params }: { params: { fileId: string } }) {
 
   if (fileData === undefined) {
     return (
-      <div className='flex items-center justify-center h-screen text-gray-500'>
+      <div className='flex items-center justify-center h-screen text-muted-foreground'>
         Chargement…
       </div>
     )
@@ -38,7 +38,7 @@ function SharePage({ params }: { params: { fileId: string } }) {
     return (
       <div className='flex flex-col items-center justify-center h-screen gap-4 px-6 text-center'>
         <h1 className='text-xl font-semibold'>Fichier non disponible</h1>
-        <p className='text-gray-600 max-w-md'>
+        <p className='text-muted-foreground max-w-md'>
           Ce lien n&apos;est pas valide ou le partage public a été désactivé par le propriétaire.
         </p>
         <Button asChild variant='outline'>

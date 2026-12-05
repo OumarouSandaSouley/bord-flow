@@ -41,30 +41,30 @@ function FileList() {
  
 
 <div className="overflow-x-auto">
-  <table className="min-w-full divide-y-2 divide-gray-200 bg-white text-sm">
+  <table className="min-w-full divide-y-2 divide-border bg-card text-sm">
     <thead className="ltr:text-left rtl:text-right">
       <tr>
-      <td className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">File Name</td>
-      <td className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">Created At</td>
-      <td className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">Edited</td>
-      <td className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">Author</td>
+      <td className="whitespace-nowrap px-4 py-2 font-medium text-foreground">File Name</td>
+      <td className="whitespace-nowrap px-4 py-2 font-medium text-foreground">Created At</td>
+      <td className="whitespace-nowrap px-4 py-2 font-medium text-foreground">Edited</td>
+      <td className="whitespace-nowrap px-4 py-2 font-medium text-foreground">Author</td>
 
       </tr>
     </thead>
 
     <tbody className="divide-y divide-gray-200">
       {fileList&&fileList.map((file:FILE,index:number)=>(
-        <tr key={index} className="odd:bg-gray-50 cursor-pointer"
+        <tr key={index} className="odd:bg-muted/50 cursor-pointer"
         onClick={()=>router.push('/workspace/'+file._id)}
         >
-        <td className="whitespace-nowrap px-4 py-2 font-medium text-gray-900">
+        <td className="whitespace-nowrap px-4 py-2 font-medium text-foreground">
           {file.fileName}</td>
-        <td className="whitespace-nowrap px-4 py-2 text-gray-700">
+        <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">
           {moment(file._creationTime).format('DD MMM YYYY')} </td>
-        <td className="whitespace-nowrap px-4 py-2 text-gray-700">
+        <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">
         {moment(file._creationTime).format('DD MMM YYYY')}
         </td>
-        <td className="whitespace-nowrap px-4 py-2 text-gray-700">
+        <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">
          {user&& <Image src= {user?.picture}
           alt='user'
           width={30}
@@ -72,7 +72,7 @@ function FileList() {
           className='rounded-full'
           />}
         </td>
-        <td className="whitespace-nowrap px-4 py-2 text-gray-700">
+        <td className="whitespace-nowrap px-4 py-2 text-muted-foreground">
          
           <DropdownMenu>
   <DropdownMenuTrigger>

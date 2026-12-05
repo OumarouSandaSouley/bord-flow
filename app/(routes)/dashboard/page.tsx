@@ -37,7 +37,7 @@ function Dashboard() {
 
   }
   return (
-    <div className='p-8'>
+    <div className='p-8 min-h-screen bg-background'>
       <Header/>
 
       <FileList/>

@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Sparkles } from "lucide-react";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import {
   Excalidraw,
@@ -47,6 +48,11 @@ function Canvas({
   readOnly = false,
 }: CanvasProps) {
   const [aiOpen, setAiOpen] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const [themeReady, setThemeReady] = useState(false);
+  useEffect(() => {
+    setThemeReady(true);
+  }, []);
   const updateWhiteboard = useMutation(api.files.updateWhiteboard);
   const excalidrawApiRef = useRef<ExcalidrawImperativeAPI | null>(null);
   const sceneRef = useRef<WhiteboardScene | null>(null);
@@ -155,7 +161,7 @@ function Canvas({
     <div className="relative h-[calc(100vh-57px)]">
       {fileData && (
         <Excalidraw
-          theme="light"
+          theme={themeReady && resolvedTheme === "dark" ? "dark" : "light"}
           viewModeEnabled={readOnly}
           excalidrawAPI={(api) => {
             excalidrawApiRef.current = api;

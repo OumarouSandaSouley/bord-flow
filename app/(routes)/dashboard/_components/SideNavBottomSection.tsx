@@ -40,7 +40,7 @@ function SideNavBottomSection({onFileCreate,totalFiles}:any) {
     <div>
       {menuList.map((menu,index)=>(
         <h2 key={index} className='flex gap-2 p-1 px-2 text-[14px] 
-        hover:bg-gray-100 rounded-md cursor-pointer'>
+        hover:bg-accent rounded-md cursor-pointer'>
           <menu.icon className='h-5 w-5'/>
           {menu.name}</h2>
       ))}
@@ -81,7 +81,7 @@ function SideNavBottomSection({onFileCreate,totalFiles}:any) {
      
       
       {/* Progress Bar  */}
-      <div className='h-4 w-full bg-gray-200 rounded-full mt-5'>
+      <div className='h-4 w-full bg-muted rounded-full mt-5'>
           <div className={`h-4  bg-blue-600 rounded-full`}
           style={{ width: `${(totalFiles/5)*100}%` }}
          >

@@ -22,15 +22,15 @@ function PricingDialog() {
       className="rounded-2xl border border-indigo-600 p-6 shadow-sm ring-1 ring-indigo-600 sm:order-last sm:px-8 lg:p-12"
     >
       <div className="text-center">
-        <h2 className="text-lg font-medium text-gray-900">
+        <h2 className="text-lg font-medium text-foreground">
           Professional
           <span className="sr-only">Plan</span>
         </h2>
 
         <p className="mt-2 sm:mt-4">
-          <strong className="text-3xl font-bold text-gray-900 sm:text-4xl"> 4.99$ </strong>
+          <strong className="text-3xl font-bold text-foreground sm:text-4xl"> 4.99$ </strong>
 
-          <span className="text-sm font-medium text-gray-700">/month</span>
+          <span className="text-sm font-medium text-muted-foreground">/month</span>
         </p>
       </div>
 
@@ -47,7 +47,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Everything included in free, plus: </span>
+          <span className="text-muted-foreground"> Everything included in free, plus: </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -62,7 +62,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Unlimited Team Files </span>
+          <span className="text-muted-foreground"> Unlimited Team Files </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -77,7 +77,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Exclusive access to Tubeguruji.com content </span>
+          <span className="text-muted-foreground"> Exclusive access to Tubeguruji.com content </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -92,7 +92,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> More document features </span>
+          <span className="text-muted-foreground"> More document features </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -107,7 +107,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Email Support </span>
+          <span className="text-muted-foreground"> Email Support </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -122,7 +122,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Instagram support </span>
+          <span className="text-muted-foreground"> Instagram support </span>
         </li>
       </ul>
 
@@ -135,17 +135,17 @@ function PricingDialog() {
       </Link>
     </div>
 
-    <div className="rounded-2xl border border-gray-200 p-6 shadow-sm sm:px-8 lg:p-12">
+    <div className="rounded-2xl border border-border p-6 shadow-sm sm:px-8 lg:p-12">
       <div className="text-center">
-        <h2 className="text-lg font-medium text-gray-900">
+        <h2 className="text-lg font-medium text-foreground">
           Free
           <span className="sr-only">Plan</span>
         </h2>
 
         <p className="mt-2 sm:mt-4">
-          <strong className="text-3xl font-bold text-gray-900 sm:text-4xl"> Free </strong>
+          <strong className="text-3xl font-bold text-foreground sm:text-4xl"> Free </strong>
 
-          <span className="text-sm font-medium text-gray-700">/month</span>
+          <span className="text-sm font-medium text-muted-foreground">/month</span>
         </p>
       </div>
 
@@ -162,7 +162,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> 5 Team files </span>
+          <span className="text-muted-foreground"> 5 Team files </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -177,7 +177,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Limited Access to Tubeguruji.com </span>
+          <span className="text-muted-foreground"> Limited Access to Tubeguruji.com </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -192,7 +192,7 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Limited Document feature </span>
+          <span className="text-muted-foreground"> Limited Document feature </span>
         </li>
 
         <li className="flex items-center gap-1">
@@ -207,13 +207,13 @@ function PricingDialog() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
           </svg>
 
-          <span className="text-gray-700"> Email Support </span>
+          <span className="text-muted-foreground"> Email Support </span>
         </li>
       </ul>
 
       <a
         href="#"
-        className="mt-8 block rounded-full border border-indigo-600 bg-white px-12 py-3 text-center text-sm font-medium text-indigo-600 hover:ring-1 hover:ring-indigo-600 focus:outline-none focus:ring active:text-indigo-500"
+        className="mt-8 block rounded-full border border-indigo-600 bg-background px-12 py-3 text-center text-sm font-medium text-indigo-600 hover:ring-1 hover:ring-indigo-600 focus:outline-none focus:ring active:text-indigo-500"
       >
         Get Started
       </a>

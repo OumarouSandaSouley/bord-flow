@@ -1,4 +1,5 @@
 "use client"
+import { ThemeToggle } from '@/components/theme-toggle'
 import { Button } from '@/components/ui/button'
 import {
   Dialog,
@@ -73,25 +74,25 @@ function WorkspaceHeader({
   }
 
   return (
-    <div className='p-3 border-b flex justify-between items-center gap-4 flex-wrap'>
+    <div className='p-3 border-b bg-background flex justify-between items-center gap-4 flex-wrap'>
       <div className='flex gap-2 items-center min-w-0'>
         <Image src='/logo-1.png' alt='logo' height={40} width={40} />
         <h2 className='font-semibold truncate max-w-[200px] sm:max-w-md'>
           {fileName || 'Sans titre'}
         </h2>
         {readOnly && (
-          <span className='text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full shrink-0'>
+          <span className='text-xs bg-muted text-muted-foreground px-2 py-0.5 rounded-full shrink-0'>
             Lecture seule
           </span>
         )}
       </div>
 
-      <div className='flex items-center gap-1 bg-gray-100 rounded-lg p-1'>
+      <div className='flex items-center gap-1 bg-muted rounded-lg p-1'>
         <Button
           type='button'
           variant={viewMode === 'document' ? 'default' : 'ghost'}
           className={`h-8 text-[12px] gap-2 ${
-            viewMode === 'document' ? 'bg-white shadow-sm text-gray-900 hover:bg-white' : ''
+            viewMode === 'document' ? 'bg-background shadow-sm text-foreground hover:bg-background' : ''
           }`}
           onClick={() => onViewModeChange('document')}
         >
@@ -101,7 +102,7 @@ function WorkspaceHeader({
           type='button'
           variant={viewMode === 'canvas' ? 'default' : 'ghost'}
           className={`h-8 text-[12px] gap-2 ${
-            viewMode === 'canvas' ? 'bg-white shadow-sm text-gray-900 hover:bg-white' : ''
+            viewMode === 'canvas' ? 'bg-background shadow-sm text-foreground hover:bg-background' : ''
           }`}
           onClick={() => onViewModeChange('canvas')}
         >
@@ -110,6 +111,7 @@ function WorkspaceHeader({
       </div>
 
       <div className='flex items-center gap-4'>
+        <ThemeToggle />
         {!readOnly && (
           <>
             <Button

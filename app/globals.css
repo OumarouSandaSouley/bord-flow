@@ -93,3 +93,28 @@ h6.ce-header{
     @apply bg-background text-foreground;
   }
 }
+
+.dark .codex-editor,
+.dark .ce-block {
+  background: transparent;
+}
+
+.dark #editorjs,
+.dark .ce-paragraph,
+.dark .ce-header,
+.dark .cdx-list,
+.dark .cdx-checklist,
+.dark .cdx-block {
+  color: hsl(var(--foreground));
+}
+
+.dark .ce-popover,
+.dark .ce-inline-toolbar,
+.dark .ce-conversion-toolbar,
+.dark .ce-settings,
+.dark .ce-toolbar__plus,
+.dark .ce-toolbar__settings-btn {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--border));
+}
